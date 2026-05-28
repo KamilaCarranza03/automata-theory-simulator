@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Automata Simulator</title>
+
+    <!-- Más adelante agregamos estilos -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="app">
+
+    <!-- HEADER -->
+    <header>
+        <h1>Automata Simulator</h1>
+        <p>Simulate DFAs / NFAs and convert NFA to DFA</p>
+    </header>
+
+    <!-- LAYOUT PRINCIPAL -->
+    <main id="main-layout">
+
+        <!-- PANEL IZQUIERDO: DIAGRAMA -->
+        <section id="visual-panel">
+            <h2>Automaton View</h2>
+            <!-- Aquí dibujaremos el automata -->
+            <svg id="automaton-svg" width="700" height="400"></svg>
+        </section>
+
+        <!-- PANEL DERECHO: CONTROLES -->
+        <section id="control-panel">
+
+            <!-- TIPO DE AUTOMATA Y DEFINICIÓN -->
+            <section id="type-section">
+                <h2>Automaton Definition</h2>
+
+                <label for="automaton-type">Type</label>
+                <select id="automaton-type">
+                    <option value="DFA">DFA</option>
+                    <option value="NFA">NFA</option>
+                </select>
+
+                <div class="field-group">
+                    <label for="alphabet-input">Alphabet (Σ)</label>
+                    <input id="alphabet-input" type="text" placeholder="e.g. 0,1 or a,b">
+                </div>
+
+                <div class="field-group">
+                    <label for="states-input">States (Q)</label>
+                    <input id="states-input" type="text" placeholder="e.g. q0,q1,q2">
+                </div>
+
+                <div class="field-group">
+                    <label for="start-state-input">Start state (q₀)</label>
+                    <input id="start-state-input" type="text" placeholder="e.g. q0">
+                </div>
+
+                <div class="field-group">
+                    <label for="accept-states-input">Accept states (F)</label>
+                    <input id="accept-states-input" type="text" placeholder="e.g. q1,q2">
+                </div>
+
+                <button id="btn-build-table">Update Transition Table</button>
+            </section>
+
+            <!-- TABLA DE TRANSICIÓN -->
+            <section id="transition-section">
+                <h2>Transition Function δ</h2>
+                <p id="transition-hint">
+                    For DFA: one destination per cell.  
+                    For NFA: use comma-separated states (e.g. q0,q1).
+                </p>
+
+                <div id="transition-table-container">
+                    <!-- JS generará aquí la tabla de transición -->
+                </div>
+            </section>
+
+            <!-- SIMULADOR -->
+            <section id="simulator-section">
+                <h2>Simulator</h2>
+
+                <div class="field-group">
+                    <label for="input-string">Input string w</label>
+                    <input id="input-string" type="text" placeholder="e.g. 0101">
+                </div>
+
+                <button id="btn-simulate">Start Simulation</button>
+
+                <div id="simulation-output">
+                    <p><strong>Result:</strong> <span id="result-output">–</span></p>
+                    <p><strong>Trace:</strong> <span id="trace-output">–</span></p>
+                </div>
+            </section>
+
+            <!-- CONVERTIR NFA A DFA -->
+            <section id="conversion-section">
+                <h2>Convert NFA to DFA</h2>
+                <button id="btn-convert-nfa">Convert current NFA</button>
+
+                <pre id="converted-dfa-output">
+<!-- Aquí se mostrará la definición formal del DFA convertido -->
+                </pre>
+
+                <pre id="subset-steps-output">
+<!-- Aquí se mostrarán los pasos del algoritmo de subconjuntos -->
+                </pre>
+            </section>
+
+            <!-- GUARDAR / CARGAR (para después) -->
+             <section id="storage-section">
+                <h2>Saved Automata</h2>
+
+                <!-- Nombre lógico del autómata dentro del sistema -->
+                <div class="field-group">
+                    <label for="automaton-name">Automaton name</label>
+                    <input id="automaton-name" type="text" placeholder="e.g. even_ones_dfa">
+                </div>
+
+                <button id="btn-save-automaton">Save / Update current automaton</button>
+
+                <h3>Load saved automaton</h3>
+
+                <!-- Lista de automatas guardados en el ÚNICO JSON -->
+                <div class="field-group">
+                    <label for="saved-automata-list">Select</label>
+                    <select id="saved-automata-list">
+                        <!-- JS llenará esta lista con los nombres guardados -->
+                    </select>
+                </div>
+
+                <button id="btn-load-automaton">Load selected</button>
+                <button id="btn-delete-automaton">Delete selected</button>
+
+                <div id="loaded-info">
+                    <!-- Aquí mostramos info rápida del automata cargado -->
+                </div>
+            </section>
+
+        </section>
+    </main>
+</div>
+
+<!-- Scripts: primero eel, luego dfa.js, nfa.js y por último app.js -->
+<script type="text/javascript" src="/eel.js"></script>
+<script type="text/javascript" src="dfa.js"></script>
+<script type="text/javascript" src="nfa.js"></script>
+<script type="text/javascript" src="app.js"></script>
+
+</body>
+</html>
